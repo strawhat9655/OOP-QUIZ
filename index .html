@@ -1,0 +1,75 @@
+import java.util.Scanner;
+
+class Question {
+    String questionText;
+    String[] options;
+    char correctAnswer;
+
+    public Question(String questionText, String[] options, char correctAnswer) {
+        this.questionText = questionText;
+        this.options = options;
+        this.correctAnswer = correctAnswer;
+    }
+
+    public void displayQuestion() {
+        System.out.println(questionText);
+        char optionChar = 'A';
+        for (String option : options) {
+            System.out.println(optionChar + ") " + option);
+            optionChar++;
+        }
+    }
+
+    public boolean isCorrect(char answer) {
+        return Character.toUpperCase(answer) == correctAnswer;
+    }
+}
+
+public class OOPQuiz {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int score = 0;
+
+        Question[] questions = {
+            new Question(
+                "1. What is the output of the following code?\n   new Car().drive();",
+                new String[]{"Driving the car", "Error", "Nothing is printed", "Compilation fails"},
+                'A'
+            ),
+            new Question(
+                "2. Which keyword is used to inherit a class in Java?",
+                new String[]{"implement", "import", "extends", "inherits"},
+                'C'
+            ),
+            new Question(
+                "3. What is encapsulation?",
+                new String[]{"Hiding data using private access", "Inheritance", "Polymorphism", "Overriding"},
+                'A'
+            ),
+            new Question(
+                "4. What allows different behavior based on object type in Java?",
+                new String[]{"Abstraction", "Inheritance", "Method Overriding", "Encapsulation"},
+                'C'
+            ),
+            new Question(
+                "5. Which is true about abstract classes?",
+                new String[]{"Can be instantiated", "Must have only abstract methods", 
+                             "Can have both abstract and non-abstract methods", "Cannot have constructors"},
+                'C'
+            )
+        };
+
+        for (Question q : questions) {
+            q.displayQuestion();
+            System.out.print("Your answer (A/B/C/D): ");
+            char answer = scanner.next().charAt(0);
+            if (q.isCorrect(answer)) {
+                System.out.println("Correct!\n");
+                score++;
+            } else {
+                System.out.println("Wrong!\n");
+            }
+        }
+
+        System.out.println("
+S
